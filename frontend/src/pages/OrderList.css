@@ -1,0 +1,128 @@
+.page-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.page-header-row h1 {
+  font-size: 2rem;
+  margin-bottom: 0.25rem;
+}
+
+.page-subtitle {
+  color: var(--text-light-muted);
+  font-size: 1rem;
+}
+
+.order-list-section {
+  padding: 0; /* Remove padding to make table flush */
+  overflow: hidden;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--hub-light-border);
+  gap: 1rem;
+}
+
+.search-bar-large {
+  position: relative;
+  flex: 1;
+  max-width: 500px;
+}
+
+.search-bar-large .search-icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-light-muted);
+}
+
+.search-bar-large input {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 3rem;
+  border-radius: var(--radius-input);
+  border: 1px solid var(--hub-light-border);
+  background: var(--hub-light-bg);
+  outline: none;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  transition: all 0.2s ease;
+}
+
+.search-bar-large input:focus {
+  border-color: var(--hub-red);
+  background: var(--hub-light-surface);
+  box-shadow: 0 0 0 3px rgba(210, 35, 42, 0.1);
+}
+
+.btn-filter {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--hub-light-surface);
+  border: 1px solid var(--hub-light-border);
+  color: var(--text-light-muted);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-input);
+  font-size: 0.875rem;
+}
+
+.btn-filter:hover {
+  background: var(--hub-light-bg);
+  color: var(--text-light-pure);
+}
+
+.full-width {
+  width: 100%;
+}
+
+.hub-table th, .hub-table td {
+  padding: 1rem 1.5rem; /* Mais espaçamento lateral */
+}
+
+.pagination-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  border-top: 1px solid var(--hub-light-border);
+  background-color: var(--hub-light-surface);
+  font-size: 0.875rem;
+  color: var(--text-light-muted);
+}
+
+.pagination-controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.pagination-controls button {
+  background: var(--hub-light-surface);
+  border: 1px solid var(--hub-light-border);
+  color: var(--text-light-muted);
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.875rem;
+}
+
+.pagination-controls button:not(:disabled):hover {
+  border-color: var(--hub-red);
+  color: var(--hub-red);
+}
+
+.pagination-controls button.active {
+  background: var(--hub-red);
+  color: white;
+  border-color: var(--hub-red);
+}
+
+.pagination-controls button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

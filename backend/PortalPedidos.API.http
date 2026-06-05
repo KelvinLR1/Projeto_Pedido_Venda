@@ -1,0 +1,6 @@
+@PortalPedidos.API_HostAddress = http://localhost:5087
+
+GET {{PortalPedidos.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

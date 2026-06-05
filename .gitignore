@@ -1,0 +1,23 @@
+# Node.js
+**/node_modules/
+**/dist/
+
+# .NET / C#
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+*.sln.docstate
+
+# Databases
+**/portalpedidos.db
+**/portalpedidos.db-journal
+
+# Compiled Frontend in Backend
+backend/wwwroot/
+
+# OS/Editors
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,132 @@
+.settings-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.settings-sidebar {
+  background: var(--hub-light-surface);
+  border: 1px solid var(--hub-light-border);
+  border-radius: var(--radius-card);
+  padding: 1.5rem;
+  position: sticky;
+  top: 100px;
+}
+
+.settings-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.settings-nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  border-radius: var(--radius-input);
+  color: var(--text-light-muted);
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.settings-nav a:hover {
+  background: var(--hub-light-bg);
+  color: var(--text-light-pure);
+}
+
+.settings-nav a.active {
+  background: rgba(210, 35, 42, 0.05);
+  color: var(--hub-red);
+  font-weight: 600;
+}
+
+.settings-content {
+  padding: 3rem;
+}
+
+.settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.settings-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.settings-group label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-light-pure);
+}
+
+.input-with-icon-settings {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-with-icon-settings .icon {
+  position: absolute;
+  left: 1rem;
+  color: var(--text-light-muted);
+}
+
+.input-with-icon-settings input {
+  width: 100%;
+  padding: 1rem 1rem 1rem 3rem;
+  border: 1px solid var(--hub-light-border);
+  border-radius: var(--radius-input);
+  background: var(--hub-light-bg);
+  color: var(--text-light-pure);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  transition: all 0.2s;
+  outline: none;
+}
+
+.input-with-icon-settings input:focus {
+  border-color: var(--hub-red);
+  box-shadow: 0 0 0 3px rgba(210, 35, 42, 0.1);
+  background: var(--hub-light-surface);
+}
+
+.input-help {
+  font-size: 0.75rem;
+  color: var(--text-light-muted);
+  margin-top: 0.25rem;
+}
+
+.settings-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--hub-light-border);
+}
+
+.toast-success {
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  color: #10B981;
+  padding: 1rem;
+  border-radius: var(--radius-input);
+  font-size: 0.875rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+@media (max-width: 900px) {
+  .settings-layout {
+    grid-template-columns: 1fr;
+  }
+}

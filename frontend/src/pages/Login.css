@@ -1,0 +1,178 @@
+.hub-login-layout {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--hub-dark-bg);
+  overflow: hidden;
+}
+
+/* Background Exclusivo HUB (Dark Slate com Brilhos Sutis) */
+.hub-login-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.15;
+  animation: float 20s infinite ease-in-out alternate;
+}
+
+.glow-orb.red {
+  background: var(--hub-red);
+  width: 600px;
+  height: 600px;
+  top: -200px;
+  left: -200px;
+}
+
+.glow-orb.blue {
+  background: #2563EB; /* Azul de contraste técnico */
+  width: 500px;
+  height: 500px;
+  bottom: -150px;
+  right: -100px;
+  animation-delay: -5s;
+}
+
+@keyframes float {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(100px, 50px) scale(1.1); }
+}
+
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+}
+
+/* Conteúdo e Card do Formulário */
+.hub-login-content {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  padding: 2rem;
+  display: flex;
+  justify-content: center;
+}
+
+.hub-login-card {
+  background: rgba(11, 15, 25, 0.7); /* hub-dark-surface translucido */
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--hub-dark-border);
+  padding: 3.5rem 3rem;
+  border-radius: var(--radius-card);
+  width: 100%;
+  max-width: 440px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.hub-login-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.hub-logo-container {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.hub-logo-text {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2rem;
+  color: var(--text-dark-pure);
+  letter-spacing: -0.05em;
+}
+
+.hub-login-header h2 {
+  font-size: 1.5rem;
+  color: var(--text-dark-pure);
+  margin-bottom: 0.5rem;
+}
+
+.hub-login-header p {
+  color: var(--text-dark-muted);
+  font-size: 0.875rem;
+}
+
+.hub-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.hub-input-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.hub-input-wrapper label {
+  color: var(--text-dark-pure);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-left: 0.25rem;
+}
+
+.hub-input {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--hub-dark-border);
+  color: var(--text-dark-pure);
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-input);
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.hub-input::placeholder {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.hub-input:focus {
+  border-color: var(--hub-red);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 0 0 4px rgba(210, 35, 42, 0.15);
+}
+
+.uppercase {
+  text-transform: uppercase;
+}
+
+.hub-error-toast {
+  background: rgba(220, 38, 38, 0.1);
+  border: 1px solid rgba(220, 38, 38, 0.2);
+  color: #F87171;
+  padding: 1rem;
+  border-radius: var(--radius-input);
+  font-size: 0.875rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.hub-login-footer {
+  margin-top: 2.5rem;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--text-dark-muted);
+  font-weight: 500;
+}
