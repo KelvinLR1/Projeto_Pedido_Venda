@@ -1,20 +1,16 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import TopNav from '../components/TopNav';
 import { Settings2, Save, Link2, Key, CheckCircle2 } from 'lucide-react';
 import './Settings.css';
 
 export default function Settings({ setAuth }) {
-  const [user, setUser] = useState(null);
+  const [user] = useState(() => {
+    const userData = localStorage.getItem('user');
+    return userData ? JSON.parse(userData) : null;
+  });
   const [apiUrl, setApiUrl] = useState('https://api.erp-cliente.com.br/v1');
   const [apiToken, setApiToken] = useState('************************');
   const [saved, setSaved] = useState(false);
-
-  useEffect(() => {
-    const userData = localStorage.getItem('user');
-    if (userData) {
-      setUser(JSON.parse(userData));
-    }
-  }, []);
 
   const handleSave = (e) => {
     e.preventDefault();

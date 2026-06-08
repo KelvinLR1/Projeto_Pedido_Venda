@@ -256,6 +256,9 @@
 .status-badge.aprovado { background: rgba(16, 185, 129, 0.1); color: #10B981; }
 .status-badge.sincronizando { background: rgba(245, 158, 11, 0.1); color: #F59E0B; }
 .status-badge.erro-erp { background: rgba(239, 68, 68, 0.1); color: #EF4444; }
+.status-badge.sincronizado { background: rgba(16, 185, 129, 0.1); color: #10B981; }
+.status-badge.rascunho { background: rgba(245, 158, 11, 0.1); color: #F59E0B; }
+.status-badge.falha { background: rgba(239, 68, 68, 0.1); color: #EF4444; }
 
 .text-success { color: #10B981; }
 .text-warning { color: #F59E0B; }

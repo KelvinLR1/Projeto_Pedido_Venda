@@ -1,4 +1,4 @@
-namespace PortalPedidos.API.Models;
+namespace PortalPedidos.API.Core.Domain.Entities;
 
 public class Tenant
 {
@@ -7,7 +7,7 @@ public class Tenant
     public string Codigo { get; set; } = string.Empty; // Ex: EMPRESA_A - usado no login
     public string ErpApiUrl { get; set; } = string.Empty;
     public string ErpApiToken { get; set; } = string.Empty;
-    public DateTime CreatedAt { get; set; } = DateTime.Now;
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     
     // Relacionamentos
     public ICollection<Usuario> Usuarios { get; set; } = new List<Usuario>();

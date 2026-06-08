@@ -1,43 +1,53 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
+using PortalPedidos.API.Core.Application.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
-using PortalPedidos.API.Data;
-using PortalPedidos.API.Models;
+using PortalPedidos.API.Infrastructure.Persistence.Context;
+using PortalPedidos.API.Core.Domain.Entities;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
 
-namespace PortalPedidos.API.Controllers;
+namespace PortalPedidos.API.Adapters.API.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
 public class AuthController : ControllerBase
 {
-    private readonly LocalDbContext _context;
+    private readonly ITenantRepository _tenantRepository;
+    private readonly IUsuarioRepository _usuarioRepository;
     private readonly IConfiguration _configuration;
 
-    public AuthController(LocalDbContext context, IConfiguration configuration)
+    public AuthController(ITenantRepository tenantRepository, IUsuarioRepository usuarioRepository, IConfiguration configuration)
     {
-        _context = context;
+        _tenantRepository = tenantRepository;
+        _usuarioRepository = usuarioRepository;
         _configuration = configuration;
     }
 
     [HttpPost("login")]
+    [EnableRateLimiting("LoginPolicy")]
     public async Task<IActionResult> Login([FromBody] LoginRequest request)
     {
-        var tenant = await _context.Tenants.FirstOrDefaultAsync(t => t.Codigo.ToUpper() == request.CodigoEmpresa.ToUpper());
+        var tenant = await _tenantRepository.GetByCodigoAsync(request.CodigoEmpresa);
         if (tenant == null)
             return Unauthorized(new { message = "Empresa não encontrada" });
 
-        var user = await _context.Usuarios
-            .FirstOrDefaultAsync(u => u.TenantId == tenant.Id && u.Login == request.Login);
+        var user = await _usuarioRepository.GetByLoginAndTenantAsync(request.Login, tenant.Id);
 
-        // Simulando hash verificação simples para demonstração (Em PRD, usar BCrypt)
-        if (user == null || user.SenhaHash != request.Senha)
+        // Usando BCrypt para verificação real
+        if (user == null || !BCrypt.Net.BCrypt.Verify(request.Senha, user.SenhaHash))
             return Unauthorized(new { message = "Usuário ou senha inválidos" });
 
         var tokenHandler = new JwtSecurityTokenHandler();
-        var key = Encoding.ASCII.GetBytes(_configuration["Jwt:Key"] ?? "chave_secreta_super_segura_portal_pedidos_123");
+        
+        var jwtKey = _configuration["Jwt:Key"];
+        if (string.IsNullOrEmpty(jwtKey))
+        {
+            throw new InvalidOperationException("JWT Key is not configured.");
+        }
+        var key = Encoding.ASCII.GetBytes(jwtKey);
         var tokenDescriptor = new SecurityTokenDescriptor
         {
             Subject = new ClaimsIdentity(new[]

@@ -1,44 +1,49 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import TopNav from '../components/TopNav';
-import { Search, Filter, Download, CheckCircle2, Clock, AlertCircle } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Clock, Download, Filter, Search } from 'lucide-react';
+import { getOrders } from '../features/orders/api/ordersApi';
 import './OrderList.css';
 
-const MOCK_ORDERS = [
-  { id: '1042', data: '02/06/2026', client: 'Tech Solutions LTDA', value: 'R$ 4.500,00', status: 'Aprovado' },
-  { id: '1043', data: '02/06/2026', client: 'Mercado Central', value: 'R$ 1.250,50', status: 'Sincronizando' },
-  { id: '1044', data: '01/06/2026', client: 'Construtora Alpha', value: 'R$ 12.890,00', status: 'Erro ERP' },
-  { id: '1045', data: '01/06/2026', client: 'Papelaria Dois Irmãos', value: 'R$ 340,00', status: 'Aprovado' },
-  { id: '1046', data: '31/05/2026', client: 'Livraria Cultura', value: 'R$ 2.100,00', status: 'Aprovado' },
-];
-
 export default function OrderList({ setAuth }) {
-  const [user, setUser] = useState(null);
+  const [user] = useState(() => {
+    const userData = localStorage.getItem('user');
+    return userData ? JSON.parse(userData) : null;
+  });
   const [searchTerm, setSearchTerm] = useState('');
   const [orders, setOrders] = useState([]);
+  const [error, setError] = useState('');
 
   useEffect(() => {
-    const userData = localStorage.getItem('user');
-    if (userData) {
-      setUser(JSON.parse(userData));
-    }
+    const loadOrders = async () => {
+      try {
+        const data = await getOrders();
+        setOrders(data);
+      } catch {
+        setError('Nao foi possivel carregar os pedidos.');
+      }
+    };
 
-    const stored = localStorage.getItem('custom_orders');
-    const custom = stored ? JSON.parse(stored) : [];
-    setOrders([...custom, ...MOCK_ORDERS]);
+    loadOrders();
   }, []);
 
-  if (!user) return <div className="loading-screen">Carregando...</div>;
+  const formatMoney = (val) => Number(val || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  const formatDate = (val) => val ? new Date(val).toLocaleDateString('pt-BR') : '-';
 
   const getStatusIcon = (status) => {
-    if (status === 'Aprovado') return <CheckCircle2 size={16} className="text-success" />;
-    if (status === 'Sincronizando') return <Clock size={16} className="text-warning" />;
+    if (status === 'Sincronizado') return <CheckCircle2 size={16} className="text-success" />;
+    if (status === 'Sincronizando' || status === 'Rascunho') return <Clock size={16} className="text-warning" />;
     return <AlertCircle size={16} className="text-danger" />;
   };
 
-  const filteredOrders = orders.filter(o => 
-    o.client.toLowerCase().includes(searchTerm.toLowerCase()) || 
-    o.id.includes(searchTerm)
-  );
+  const filteredOrders = useMemo(() => {
+    const term = searchTerm.toLowerCase();
+    return orders.filter(order => {
+      const client = order.customer?.name?.toLowerCase() || '';
+      return client.includes(term) || String(order.id).includes(term);
+    });
+  }, [orders, searchTerm]);
+
+  if (!user) return <div className="loading-screen">Carregando...</div>;
 
   return (
     <div className="hub-dashboard">
@@ -51,49 +56,49 @@ export default function OrderList({ setAuth }) {
             <p className="page-subtitle">Gerencie e acompanhe todos os pedidos emitidos.</p>
           </div>
           <button className="btn-hub-secondary" style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-            <Download size={18} /> Exportar Relatório
+            <Download size={18} /> Exportar Relatorio
           </button>
         </div>
 
+        {error && <div className="hub-error-toast" style={{ marginBottom: '1rem' }}>{error}</div>}
+
         <div className="hub-section order-list-section">
-          {/* Barra de Ferramentas / Filtros */}
           <div className="toolbar">
             <div className="search-bar-large">
               <Search size={20} className="search-icon" />
-              <input 
-                type="text" 
-                placeholder="Buscar por cliente ou número do pedido..." 
+              <input
+                type="text"
+                placeholder="Buscar por cliente ou numero do pedido..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
             </div>
             <button className="btn-filter">
-              <Filter size={18} /> Filtros Avançados
+              <Filter size={18} /> Filtros
             </button>
           </div>
 
-          {/* Tabela de Pedidos */}
           <div className="table-responsive">
             <table className="hub-table full-width">
               <thead>
                 <tr>
-                  <th>Nº Pedido</th>
-                  <th>Data Emissão</th>
+                  <th>No Pedido</th>
+                  <th>Data Emissao</th>
                   <th>Cliente</th>
                   <th>Valor Total</th>
-                  <th>Status ERP</th>
-                  <th>Ações</th>
+                  <th>Status</th>
+                  <th>Acoes</th>
                 </tr>
               </thead>
               <tbody>
-                {filteredOrders.map((order, index) => (
-                  <tr key={index}>
+                {filteredOrders.map(order => (
+                  <tr key={order.id}>
                     <td className="font-medium">#{order.id}</td>
-                    <td>{order.data}</td>
-                    <td>{order.client}</td>
-                    <td className="font-medium">{order.value}</td>
+                    <td>{formatDate(order.createdAt)}</td>
+                    <td>{order.customer?.name || '-'}</td>
+                    <td className="font-medium">{formatMoney(order.finalTotal)}</td>
                     <td>
-                      <div className={`status-badge ${order.status.toLowerCase().replace(' ', '-')}`}>
+                      <div className={`status-badge ${String(order.status).toLowerCase()}`}>
                         {getStatusIcon(order.status)}
                         {order.status}
                       </div>
@@ -113,15 +118,9 @@ export default function OrderList({ setAuth }) {
               </tbody>
             </table>
           </div>
-          
+
           <div className="pagination-bar">
-            <span>Mostrando {filteredOrders.length} de {MOCK_ORDERS.length} registros</span>
-            <div className="pagination-controls">
-              <button disabled>Anterior</button>
-              <button className="active">1</button>
-              <button>2</button>
-              <button>Próxima</button>
-            </div>
+            <span>Mostrando {filteredOrders.length} de {orders.length} registros</span>
           </div>
         </div>
       </main>

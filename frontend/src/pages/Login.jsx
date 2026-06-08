@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import axios from 'axios';
 import { ArrowRight, ShieldCheck, Box } from 'lucide-react';
+import { login as loginApi } from '../features/auth/api/authApi';
 import './Login.css';
 
 export default function Login({ setAuth }) {
@@ -15,14 +15,14 @@ export default function Login({ setAuth }) {
     setError('');
     setLoading(true);
     try {
-      const response = await axios.post('/api/auth/login', {
+      const data = await loginApi({
         codigoEmpresa,
         login,
         senha
       });
       
-      localStorage.setItem('token', response.data.token);
-      localStorage.setItem('user', JSON.stringify(response.data.user));
+      localStorage.setItem('token', data.token);
+      localStorage.setItem('user', JSON.stringify(data.user));
       setAuth(true);
     } catch (err) {
       setError(err.response?.data?.message || 'Falha na autenticação.');

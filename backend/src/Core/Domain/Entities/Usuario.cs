@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace PortalPedidos.API.Models;
+namespace PortalPedidos.API.Core.Domain.Entities;
 
 public class Usuario
 {
